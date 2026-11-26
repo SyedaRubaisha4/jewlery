@@ -64,10 +64,10 @@ const PHOTOS = {
   catGold: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85',
   catDiamond: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85',
   catRings: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1000&q=85',
-  catEarrings: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=85',
+  catEarrings: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1000&q=85',
   catNecklaces: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85',
   catPendants: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85',
-  catBangles: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85',
+  catBangles: 'https://images.unsplash.com/photo-1535556116002-6281ff3e9f36?auto=format&fit=crop&w=1000&q=85',
   catBracelets: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=85',
   catNosepins: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1000&q=85',
   catWatches: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85',
@@ -197,7 +197,7 @@ const INITIAL_COLLECTIONS = [
     id: 'col-2',
     name: 'Heritage Gold',
     subtitle: 'Hand-engraved 916 gold karas, jhumkas, and Rawa filigree passed down across generations.',
-    image: PHOTOS.catGold
+    image: PHOTOS.catEarrings
   },
   {
     id: 'col-3',
@@ -472,7 +472,7 @@ const INITIAL_PRODUCTS = [
     isNew: false,
     isBestSeller: false,
     isSignature: true,
-    images: [PHOTOS.catBangles, PHOTOS.bangleAlt1, PHOTOS.catGold],
+    images: [PHOTOS.bangleAlt1, PHOTOS.catGold],
     description:
       'A matched pair of hinged 22K bridal karas featuring intricate chiseled floral scrollwork and concealed screw-pin clasps.',
     specs: {
@@ -2060,7 +2060,6 @@ function HomePage({
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [videoFailed, setVideoFailed] = useState(false);
   const [heroFrameIndex, setHeroFrameIndex] = useState(0);
-  const heroFileInputRef = React.useRef(null);
 
   useEffect(() => {
     setVideoFailed(false);
@@ -2072,15 +2071,6 @@ function HomePage({
     }, 2800);
     return () => clearInterval(timer);
   }, []);
-
-  const handleHeroVideoUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const objectUrl = URL.createObjectURL(file);
-    setVideoFailed(false);
-    setHeroConfig((prev) => ({ ...prev, desktopUrl: objectUrl }));
-    showNotification(`Playing "${file.name}" muted in the Hero Showcase.`);
-  };
 
   const newArrivals = useMemo(() => products.filter((p) => p.isNew).slice(0, 4), [products]);
   const bestSellers = useMemo(() => products.filter((p) => p.isBestSeller).slice(0, 4), [products]);
@@ -2152,24 +2142,6 @@ function HomePage({
 
         {/* Sophisticated Dark Burgundy-Charcoal Overlay for Crisp Typography */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#160B0D]/88 via-[#1A0E10]/52 to-[#14110F]/25" />
-
-        {/* Discreet Direct Video Loader for Local .MP4 File */}
-        <input
-          ref={heroFileInputRef}
-          type="file"
-          accept="video/mp4,video/webm,video/*"
-          onChange={handleHeroVideoUpload}
-          className="hidden"
-        />
-        <button
-          type="button"
-          onClick={() => heroFileInputRef.current?.click()}
-          className="absolute bottom-5 left-5 z-20 inline-flex items-center gap-2 px-3.5 py-2 bg-[#160B0D]/80 hover:bg-[#160B0D] text-[#D8B979] border border-[#C5A059]/45 text-[10px] uppercase tracking-[0.18em] backdrop-blur-xs transition-colors"
-          title="Load your downloaded gemini_generated_video_c9c5422a.mp4 file directly"
-        >
-          <Video className="w-3.5 h-3.5" />
-          <span>Play Your Local Bridal .MP4 File</span>
-        </button>
 
         <div className="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center pb-10">
           <div className="max-w-2xl text-[#FAF8F5] animate-luxury-fade [transform:translateZ(35px)]">
@@ -2373,10 +2345,15 @@ function HomePage({
           SECTION 6: BRIDAL EDITORIAL (3D LAYERED PARALLAX)
       =================================================================== */}
       <section className="relative py-28 bg-[#1C1917] text-[#FAF8F5] overflow-hidden">
-        <img
-          src={PHOTOS.bridal2}
-          alt="Zayvarat Bridal Couture Editorial"
-          className="absolute inset-0 w-full h-full object-cover opacity-40 animate-bridal-motion"
+        <video
+          src="/gemini_generated_video_617e4fbd.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#14110F]/90 via-[#14110F]/70 to-transparent" />
 
@@ -2417,7 +2394,7 @@ function HomePage({
                 <LuxuryImage
                   src={PHOTOS.craftsmanship}
                   alt="A Legacy of Craftsmanship at Zayvarat"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </Tilt3DCard>
